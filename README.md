@@ -1,79 +1,70 @@
-# Installment Price for WooCommerce
+# Installment Price for WooCommerce (IPWC)
 
-افزونه‌ای متن‌باز برای نمایش و محاسبه قیمت نقدی و اقساطی محصولات ووکامرس، با امکان تعریف قیمت و تخفیف جداگانه برای هر درگاه پرداخت.
-
-**English:** An open-source WooCommerce extension for gateway-specific pricing, installment options, discounts, and checkout price snapshots.
+An open-source WooCommerce extension for configuring gateway-specific product prices, installment pricing, and discounts. It allows store administrators to define pricing rules for selected payment gateways and product scopes.
 
 - **Author:** [Ali Varshochi](https://github.com/AliVarshochi)
 - **Repository:** https://github.com/AliVarshochi/ipwc-installment-price
 - **License:** GPL-2.0-or-later
-- **Current plugin version:** 1.0.0
+- **Version:** 1.0.0
 
-## امکانات
+## Features
 
-- تعریف قیمت برای هر درگاه پرداخت به‌صورت درصدی، مبلغ ثابت یا قیمت نهایی مشخص
-- تعریف تخفیف درصدی یا مبلغ ثابت برای هر درگاه
-- اعمال قوانین روی همه محصولات، دسته‌بندی‌ها یا محصولات انتخابی
-- تعیین اولویت و فعال/غیرفعال کردن قوانین
-- نمایش انتخاب قیمت نقدی/اقساطی در صفحه محصول
-- نگهداری انتخاب مشتری در سبد خرید و تسویه‌حساب
-- ثبت جزئیات قیمت‌گذاری در سفارش به‌صورت snapshot
-- پشتیبانی از درصد اختصاصی محصول و هر variation
-- سازگاری اعلام‌شده با HPOS
-- سازگاری تکمیلی با ویجت‌های اقساطی TorobPay و SnappPay
-- مهاجرت تنظیمات برخی نسخه‌های قدیمی افزونه
+- Configure a price for each payment gateway as a percentage adjustment, fixed amount adjustment, or explicit final price.
+- Configure percentage-based or fixed-amount discounts for individual gateways.
+- Apply pricing rules to all products, selected product categories, or specific products.
+- Set rule priorities and enable or disable individual rules.
+- Display a cash/installment pricing selector on product pages.
+- Preserve the customer's selected pricing option in the cart and checkout.
+- Store pricing details in the order as a snapshot.
+- Support product-specific percentages, including individual product variations.
+- Declare compatibility with WooCommerce High-Performance Order Storage (HPOS).
+- Provide additional compatibility handling for TorobPay and SnappPay installment widgets.
+- Migrate settings from certain legacy versions of the plugin.
 
-> سازگاری با درگاه‌ها و افزونه‌های شخص ثالث به نسخه و پیاده‌سازی آن افزونه‌ها وابسته است و باید در محیط واقعی آزمایش شود.
+> Compatibility with third-party payment gateways and plugins depends on their versions and implementations. Test integrations in a staging environment before using them on a live store.
 
-## پیش‌نیازها
+## Requirements
 
-- WordPress 5.8 یا بالاتر
-- PHP 7.4 یا بالاتر
-- WooCommerce 6.0 یا بالاتر
+- WordPress 5.8 or later
+- PHP 7.4 or later
+- WooCommerce 6.0 or later
 
-هدر افزونه وابستگی به WooCommerce را نیز اعلام می‌کند. با این حال، افزونه در زمان اجرا فعال بودن WooCommerce را بررسی می‌کند.
+The plugin header declares WooCommerce as a dependency. The plugin also checks at runtime whether WooCommerce is active.
 
-## نصب
+## Installation
 
-### نصب از فایل ZIP
+### Install from a ZIP file
 
-1. از بخش **Releases** مخزن، فایل ZIP نسخه موردنظر را دریافت کنید؛ یا ZIP سورس را از GitHub دانلود کنید.
-2. در پیشخوان وردپرس به **افزونه‌ها ← افزودن افزونه تازه ← بارگذاری افزونه** بروید.
-3. فایل ZIP را انتخاب و نصب کنید.
-4. افزونه را فعال کنید.
-5. از منوی **پرداخت اقساطی** تنظیمات درگاه‌ها، قوانین و تنظیمات عمومی را انجام دهید.
+1. Download the latest installable ZIP from the repository's [Releases](https://github.com/AliVarshochi/ipwc-installment-price/releases) page.
+2. In WordPress admin, go to **Plugins → Add New Plugin → Upload Plugin**.
+3. Select the downloaded ZIP file and click **Install Now**.
+4. Activate the plugin.
+5. Open the **Installment Payment** menu in the WordPress admin area to configure gateways, pricing rules, and general settings.
 
-### نصب دستی
+### Manual installation
 
-پوشه افزونه را در مسیر `wp-content/plugins/` قرار دهید و سپس از پیشخوان وردپرس آن را فعال کنید.
+Extract the plugin directory into `wp-content/plugins/`, then activate it from the WordPress Plugins screen.
 
-## راهنمای استفاده سریع
+## Quick start
 
-1. درگاه‌های پرداخت موردنظر را در ووکامرس نصب و فعال کنید.
-2. وارد منوی **پرداخت اقساطی ← درگاه‌ها** شوید و عنوان نمایشی، لوگو و تعداد اقساط را تنظیم کنید.
-3. در بخش **قوانین قیمت** برای یک درگاه، قانون جدید بسازید.
-4. محدوده قانون را انتخاب کنید: همه محصولات، دسته‌بندی یا محصولات مشخص.
-5. نوع تغییر قیمت و در صورت نیاز تخفیف را تعیین و ذخیره کنید.
-6. در تنظیمات عمومی، قابلیت قیمت‌گذاری و محل نمایش انتخابگر را فعال کنید.
-7. صفحه محصول، سبد خرید و تسویه‌حساب را با روش‌های پرداخت مختلف آزمایش کنید.
+1. Install and activate the payment gateways you want to use with WooCommerce.
+2. Open **Installment Payment → Gateways** and configure the display title, logo, and installment count.
+3. Go to **Installment Payment → Pricing Rules** and create a rule for a gateway.
+4. Choose the rule scope: all products, selected categories, or specific products.
+5. Set the price adjustment method and, if needed, a discount. Save the rule.
+6. Enable pricing features and configure the selector display location in the general settings.
+7. Test product pages, the cart, and checkout with the payment methods you have configured.
 
-نام و محل دقیق گزینه‌ها ممکن است در نسخه‌های بعدی تغییر کند.
+Admin menu labels may vary in future versions.
 
-## ساختار پروژه
+## Project structure
 
 ```text
 ipwc-installment-price/
 ├── assets/
 │   └── admin/
 ├── includes/
-│   ├── admin/
-│   ├── class-ipwc-bnpl-compat.php
-│   ├── class-ipwc-gateway-filter.php
-│   ├── class-ipwc-gateway-pricing.php
-│   ├── class-ipwc-legacy-migration.php
-│   ├── class-ipwc-price-calculator.php
-│   └── class-ipwc-product-meta.php
-├── languages/
+│   └── admin/
 ├── ipwc-installment-price.php
 ├── uninstall.php
 ├── README.md
@@ -81,21 +72,21 @@ ipwc-installment-price/
 └── CHANGELOG.md
 ```
 
-## توسعه و مشارکت
+## Development and contributions
 
-برای گزارش باگ یا پیشنهاد قابلیت، در GitHub یک Issue باز کنید. برای ارسال تغییرات:
+Bug reports and feature requests can be submitted through [GitHub Issues](https://github.com/AliVarshochi/ipwc-installment-price/issues). To contribute code:
 
-1. مخزن را Fork کنید.
-2. یک branch با نام روشن بسازید.
-3. تغییرات را همراه با توضیح و تست انجام دهید.
-4. یک Pull Request ارسال کنید.
+1. Fork the repository.
+2. Create a clearly named branch.
+3. Make your changes and test them.
+4. Submit a Pull Request with a clear description.
 
-راهنمای بیشتر در [CONTRIBUTING.md](CONTRIBUTING.md) آمده است.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
-## گزارش آسیب‌پذیری امنیتی
+## Security
 
-لطفاً آسیب‌پذیری‌های امنیتی را در Issue عمومی منتشر نکنید. روش تماس و گزارش در [SECURITY.md](SECURITY.md) توضیح داده شده است.
+Please do not report security vulnerabilities in public Issues. Follow the instructions in [SECURITY.md](SECURITY.md) to report them responsibly.
 
-## مجوز
+## License
 
-کد افزونه تحت مجوز **GNU General Public License v2.0 or later** منتشر می‌شود. فایل فونت Vazirmatn همراه افزونه، مجوز مستقل OFL خود را در `assets/admin/fonts/OFL.txt` دارد.
+The plugin code is distributed under the **GNU General Public License v2.0 or later**. The bundled Vazirmatn font is distributed under its separate SIL Open Font License; see `assets/admin/fonts/OFL.txt`.
