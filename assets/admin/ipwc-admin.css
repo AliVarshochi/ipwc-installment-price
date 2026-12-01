@@ -1,0 +1,577 @@
+/**
+ * IPWC — پنل مدیریت (نسخهٔ ۲)
+ * فقط داخل صفحات همین افزونه بارگذاری می‌شود؛ همهٔ کلاس‌ها با پیشوند «ipa-» هستند.
+ * © Ali Varshochi
+ */
+
+@font-face {
+	font-family: "IPWC Vazirmatn";
+	src: url("fonts/vazirmatn-var.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ------------------------------------------------------------------
+   توکن‌ها
+------------------------------------------------------------------- */
+.ipa {
+	--ipa-font: "IPWC Vazirmatn", Vazirmatn, "IRANSansX", "IRANSans", "Segoe UI", Tahoma, system-ui, sans-serif;
+	--ipa-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+	--ipa-ink: #1c2a33;
+	--ipa-ink-2: #4a5b66;
+	--ipa-mute: #5f707b;
+	--ipa-line: #d5dee1;
+	--ipa-line-soft: #e6ecee;
+	--ipa-paper: #f4f7f7;
+	--ipa-surface: #fff;
+
+	--ipa-brand: #0b7a75;
+	--ipa-brand-strong: #075e5a;
+	--ipa-brand-tint: #e3f3f1;
+	--ipa-amber: #9a5200;
+	--ipa-amber-tint: #fdf0dc;
+	--ipa-good: #16703f;
+	--ipa-good-tint: #e2f4ea;
+	--ipa-bad: #b3261e;
+	--ipa-bad-tint: #fbe9e7;
+
+	--ipa-r-s: 6px;
+	--ipa-r-m: 10px;
+	--ipa-r-l: 14px;
+	--ipa-focus: 0 0 0 3px rgba(11, 122, 117, .28);
+
+	direction: rtl;
+	text-align: right;
+	font: 400 14px/1.8 var(--ipa-font);
+	color: var(--ipa-ink);
+	max-width: 1180px;
+	margin: 18px auto 72px;
+	padding: 0 4px;
+}
+
+.ipa *, .ipa *::before, .ipa *::after { box-sizing: border-box; }
+.ipa h1, .ipa h2, .ipa h3, .ipa p { margin: 0; padding: 0; }
+:where(.ipa) a { color: var(--ipa-brand-strong); text-decoration: none; }
+:where(.ipa) a:hover { text-decoration: underline; }
+.ipa [hidden] { display: none !important; }
+.ipa .ipa-hidden { display: none !important; }
+.ipa .screen-reader-text { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.ipa-num { font-variant-numeric: tabular-nums; }
+
+.ipa :focus-visible {
+	outline: 2px solid var(--ipa-brand);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.ipa .ipa-i { flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+
+/* ------------------------------------------------------------------
+   سربرگ و ناوبری
+------------------------------------------------------------------- */
+.ipa-top {
+	display: flex; align-items: center; justify-content: space-between;
+	gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.ipa-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ipa-mark {
+	width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+	background: var(--ipa-brand); color: #fff;
+	display: grid; place-items: center;
+}
+.ipa-brand h1 { font-size: 20px; font-weight: 700; line-height: 1.5; }
+.ipa-brand p { color: var(--ipa-mute); font-size: 13px; }
+.ipa-top-act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.ipa-state {
+	display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+	padding: 0 14px 0 12px; border-radius: 999px; font-weight: 500; font-size: 13px;
+	border: 1px solid var(--ipa-line); background: var(--ipa-surface); color: var(--ipa-ink);
+}
+.ipa-state:hover { text-decoration: none; border-color: var(--ipa-brand); }
+.ipa-state i { width: 8px; height: 8px; border-radius: 50%; background: var(--ipa-good); flex: 0 0 auto; }
+.ipa-state.is-off i { background: var(--ipa-amber); }
+
+.ipa-ver { color: var(--ipa-mute); font-size: 12.5px; unicode-bidi: isolate; }
+
+.ipa-nav {
+	display: flex; gap: 4px; flex-wrap: wrap; padding: 4px;
+	background: var(--ipa-surface); border: 1px solid var(--ipa-line);
+	border-radius: var(--ipa-r-l); margin-bottom: 20px; width: fit-content; max-width: 100%;
+}
+.ipa-nav a {
+	display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+	border-radius: 10px; color: var(--ipa-ink-2); font-weight: 500; white-space: nowrap;
+	transition: background-color .15s, color .15s;
+}
+.ipa-nav a:hover { background: var(--ipa-paper); color: var(--ipa-ink); text-decoration: none; }
+.ipa-nav a[aria-current="page"] { background: var(--ipa-brand); color: #fff; }
+
+/* ------------------------------------------------------------------
+   دکمه‌ها
+------------------------------------------------------------------- */
+.ipa-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	min-height: 40px; padding: 0 18px; border-radius: var(--ipa-r-m);
+	border: 1px solid transparent; background: var(--ipa-brand); color: #fff;
+	font: 500 14px/1.4 var(--ipa-font); cursor: pointer; text-decoration: none; white-space: nowrap;
+	transition: background-color .15s, border-color .15s, transform .08s;
+}
+.ipa-btn:hover, .ipa-btn:focus { background: var(--ipa-brand-strong); color: #fff; text-decoration: none; }
+.ipa-btn:active { transform: translateY(1px); }
+.ipa-btn--quiet { background: var(--ipa-surface); color: var(--ipa-ink); border-color: var(--ipa-line); }
+.ipa-btn--quiet:hover, .ipa-btn--quiet:focus { background: var(--ipa-paper); color: var(--ipa-ink); border-color: #b9c6ca; }
+.ipa-btn--danger { background: var(--ipa-bad); }
+.ipa-btn--danger:hover, .ipa-btn--danger:focus { background: #8f1d17; }
+.ipa-btn--sm { min-height: 34px; padding: 0 12px; font-size: 13px; }
+.ipa-btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+.ipa-ibtn {
+	display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0;
+	border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--ipa-ink-2);
+	cursor: pointer; transition: background-color .15s, color .15s;
+}
+.ipa-ibtn:hover, .ipa-ibtn:focus { background: var(--ipa-paper); color: var(--ipa-ink); text-decoration: none; }
+.ipa-ibtn--danger:hover, .ipa-ibtn--danger:focus { background: var(--ipa-bad-tint); color: var(--ipa-bad); }
+
+/* ------------------------------------------------------------------
+   پنل و اجزای عمومی
+------------------------------------------------------------------- */
+.ipa-panel {
+	background: var(--ipa-surface); border: 1px solid var(--ipa-line);
+	border-radius: var(--ipa-r-l); margin-bottom: 16px; overflow: hidden;
+}
+.ipa-panel-h {
+	display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+	padding: 16px 20px; border-bottom: 1px solid var(--ipa-line-soft);
+}
+.ipa-panel-h h2 { font-size: 15px; font-weight: 700; line-height: 1.6; }
+.ipa-panel-h p { color: var(--ipa-mute); font-size: 13px; }
+.ipa-panel-b { padding: 20px; }
+.ipa-muted { color: var(--ipa-mute); }
+
+.ipa-alert {
+	display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; margin-bottom: 14px;
+	border-radius: var(--ipa-r-m); border: 1px solid; font-weight: 500;
+}
+.ipa-alert .ipa-i { margin-top: 4px; }
+.ipa-alert--ok { background: var(--ipa-good-tint); border-color: #b5dfc6; color: #0f5a32; }
+.ipa-alert--err { background: var(--ipa-bad-tint); border-color: #f0c2bd; color: #8f1d17; }
+.ipa-alert--warn { background: var(--ipa-amber-tint); border-color: #f0d7a8; color: #7a4200; }
+.ipa-alert a { color: inherit; text-decoration: underline; }
+
+.ipa-pill {
+	display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px;
+	border-radius: 999px; font-size: 12.5px; font-weight: 500; white-space: nowrap;
+	background: var(--ipa-paper); color: var(--ipa-ink-2);
+}
+.ipa-pill { border: 1px solid var(--ipa-line-soft); }
+.ipa-pill--ok { background: var(--ipa-good-tint); color: var(--ipa-good); border-color: #b5dfc6; }
+.ipa-pill--brand { background: var(--ipa-brand-tint); color: var(--ipa-brand-strong); border-color: #b3dcd8; }
+.ipa-pill--warn { background: var(--ipa-amber-tint); color: var(--ipa-amber); border-color: #f0d7a8; }
+
+.ipa-empty { text-align: center; padding: 44px 20px; color: var(--ipa-mute); }
+.ipa-empty-i { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 14px; display: grid; place-items: center; background: var(--ipa-brand-tint); color: var(--ipa-brand-strong); }
+.ipa-empty b { display: block; color: var(--ipa-ink); font-size: 15px; margin-bottom: 4px; }
+.ipa-empty .ipa-btn { margin-top: 16px; }
+
+.ipa-av {
+	width: 40px; height: 40px; border-radius: 10px; flex: 0 0 auto; overflow: hidden;
+	display: grid; place-items: center; background: var(--ipa-brand-tint); color: var(--ipa-brand-strong);
+	font-weight: 700; font-size: 16px; border: 1px solid var(--ipa-line-soft);
+}
+.ipa-av img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+
+/* ------------------------------------------------------------------
+   فرم‌ها
+------------------------------------------------------------------- */
+.ipa label { font-weight: 500; color: var(--ipa-ink); }
+.ipa-field { margin-bottom: 18px; min-width: 0; }
+.ipa-field > label, .ipa-lbl { display: block; margin-bottom: 6px; font-weight: 500; }
+.ipa-help { color: var(--ipa-mute); font-size: 12.5px; margin-top: 6px; line-height: 1.9; }
+.ipa-err { color: var(--ipa-bad); font-size: 12.5px; margin-top: 6px; font-weight: 500; }
+.ipa-field.has-err input[type="text"], .ipa-field.has-err select, .ipa-field.has-err .ipa-search input { border-color: var(--ipa-bad); }
+
+.ipa input[type="text"], .ipa input[type="number"], .ipa select, .ipa textarea {
+	width: 100%; max-width: 100%; min-height: 40px; margin: 0; padding: 6px 12px;
+	font: 400 14px/1.7 var(--ipa-font); color: var(--ipa-ink);
+	background: #fff; border: 1px solid #b9c6ca; border-radius: var(--ipa-r-m); box-shadow: none;
+}
+.ipa select { padding-inline-end: 34px; }
+.ipa input:focus, .ipa select:focus, .ipa textarea:focus { border-color: var(--ipa-brand); box-shadow: var(--ipa-focus); outline: 0; }
+.ipa input::placeholder, .ipa textarea::placeholder { color: #7d8d96; opacity: 1; }
+.ipa textarea { min-height: 120px; direction: ltr; text-align: left; font: 400 13px/1.7 var(--ipa-mono); }
+.ipa input[type="color"] { width: 48px; height: 40px; padding: 3px; border: 1px solid #b9c6ca; border-radius: var(--ipa-r-m); background: #fff; cursor: pointer; }
+.ipa input[type="checkbox"], .ipa input[type="radio"] { margin: 0; }
+.ipa input.ipa-ltr { direction: ltr; text-align: left; }
+
+.ipa-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 18px; }
+.ipa-grid2 > * { min-width: 0; }
+
+/* گروه ورودی + واحد */
+.ipa-money { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; max-width: 420px; }
+.ipa-money > input[type="text"] { flex: 1 1 140px; min-width: 0; }
+.ipa-cur {
+	display: inline-flex; align-items: center; padding: 0 14px; min-height: 40px;
+	background: var(--ipa-paper); border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-m);
+	color: var(--ipa-ink-2); font-weight: 500;
+}
+
+/* انتخاب بخش‌بندی‌شده (radio) */
+.ipa-seg { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; background: var(--ipa-paper); border: 1px solid var(--ipa-line); border-radius: 12px; }
+.ipa-seg label { position: relative; margin: 0; cursor: pointer; }
+.ipa-seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.ipa-seg span { display: block; min-height: 34px; padding: 4px 16px; border-radius: 9px; color: var(--ipa-ink-2); font-weight: 500; white-space: nowrap; line-height: 1.8; transition: background-color .15s, color .15s; }
+.ipa-seg label:hover span { color: var(--ipa-ink); }
+.ipa-seg input:checked + span { background: var(--ipa-brand); color: #fff; }
+.ipa-seg input:focus-visible + span { outline: 2px solid var(--ipa-brand); outline-offset: 2px; }
+
+/* کارت‌های انتخابی (محدوده) */
+.ipa-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.ipa-choice { position: relative; display: block; margin: 0; cursor: pointer; }
+.ipa-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ipa-choice-b {
+	display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 14px 16px;
+	border: 1px solid #b9c6ca; border-radius: var(--ipa-r-m); background: #fff;
+	transition: border-color .15s, background-color .15s;
+}
+.ipa-choice-b .ipa-i { color: var(--ipa-mute); margin-bottom: 6px; }
+.ipa-choice-b b { font-weight: 700; }
+.ipa-choice-b small { color: var(--ipa-mute); font-size: 12.5px; line-height: 1.7; }
+.ipa-choice:hover .ipa-choice-b { border-color: var(--ipa-brand); }
+.ipa-choice input:checked + .ipa-choice-b { border-color: var(--ipa-brand); background: var(--ipa-brand-tint); box-shadow: inset 0 0 0 1px var(--ipa-brand); }
+.ipa-choice input:checked + .ipa-choice-b .ipa-i { color: var(--ipa-brand-strong); }
+.ipa-choice input:focus-visible + .ipa-choice-b { outline: 2px solid var(--ipa-brand); outline-offset: 2px; }
+
+/* کلید روشن/خاموش */
+.ipa-sw { position: relative; display: inline-block; width: 44px; height: 26px; flex: 0 0 auto; vertical-align: middle; }
+.ipa-sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.ipa-sw i { position: absolute; inset: 0; background: #98a8b0; border-radius: 999px; transition: background-color .18s; }
+.ipa-sw i::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .18s; }
+.ipa-sw input:checked + i { background: var(--ipa-brand); }
+.ipa-sw input:checked + i::after { transform: translateX(-18px); }
+.ipa-sw input:focus-visible + i { outline: 2px solid var(--ipa-brand); outline-offset: 3px; }
+.ipa-swl { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; cursor: pointer; margin: 0; }
+
+/* کلید روشن/خاموشِ لینکی (فهرست قوانین) */
+a.ipa-tg { display: inline-flex; align-items: center; gap: 10px; color: var(--ipa-ink-2); font-size: 13px; font-weight: 500; min-height: 36px; }
+a.ipa-tg:hover { text-decoration: none; color: var(--ipa-ink); }
+a.ipa-tg .ipa-sw { pointer-events: none; }
+a.ipa-tg .ipa-sw i { background: #98a8b0; }
+a.ipa-tg.is-on .ipa-sw i { background: var(--ipa-brand); }
+a.ipa-tg.is-on .ipa-sw i::after { transform: translateX(-18px); }
+a.ipa-tg.is-on { color: var(--ipa-good); }
+
+/* جستجوی محصول و چیپ‌ها */
+.ipa-search { position: relative; max-width: 560px; }
+.ipa-search > .ipa-i { position: absolute; inset-inline-start: 12px; top: 12px; color: var(--ipa-mute); pointer-events: none; }
+.ipa .ipa-search input[type="text"] { padding-inline-start: 40px; }
+.ipa-res {
+	position: absolute; z-index: 30; inset-inline: 0; top: calc(100% + 4px); display: none; max-height: 280px; overflow: auto;
+	background: #fff; border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-m); box-shadow: 0 16px 32px -14px rgba(28, 42, 51, .35);
+}
+.ipa-res.is-open { display: block; }
+.ipa-res button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--ipa-line-soft); background: #fff; color: var(--ipa-ink); font: inherit; text-align: right; cursor: pointer; }
+.ipa-res button:last-child { border-bottom: 0; }
+.ipa-res button:hover, .ipa-res button:focus-visible { background: var(--ipa-brand-tint); outline: 0; }
+.ipa-res small { color: var(--ipa-mute); }
+.ipa-res .ipa-nores { padding: 12px 14px; color: var(--ipa-mute); }
+.ipa-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-width: 760px; }
+.ipa-chip { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 34px; padding: 0 6px 0 12px; background: var(--ipa-brand-tint); border-radius: 999px; color: var(--ipa-brand-strong); }
+.ipa-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ipa-chip small { color: var(--ipa-mute); }
+.ipa-chip button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: rgba(7, 94, 90, .12); color: var(--ipa-brand-strong); cursor: pointer; }
+.ipa-chip button:hover { background: var(--ipa-bad-tint); color: var(--ipa-bad); }
+.ipa-chips-empty { color: var(--ipa-mute); font-size: 13px; }
+
+.ipa-cats { max-height: 300px; overflow: auto; margin-top: 8px; padding: 6px 12px; max-width: 560px; background: #fff; border: 1px solid #b9c6ca; border-radius: var(--ipa-r-m); }
+.ipa-cats label { display: flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; font-weight: 400; cursor: pointer; }
+.ipa-cats .cnt { color: var(--ipa-mute); font-size: 12px; }
+
+/* ------------------------------------------------------------------
+   جدول
+------------------------------------------------------------------- */
+.ipa-tw { overflow-x: auto; }
+.ipa-tbl { width: 100%; border-collapse: collapse; }
+.ipa-tbl th { padding: 11px 12px; text-align: right; font-size: 12.5px; font-weight: 700; color: var(--ipa-ink-2); background: var(--ipa-paper); border-bottom: 1px solid var(--ipa-line-soft); white-space: nowrap; }
+.ipa-tbl td { padding: 12px; vertical-align: middle; border-bottom: 1px solid var(--ipa-line-soft); }
+.ipa-tbl tbody tr:last-child td { border-bottom: 0; }
+.ipa-tbl tbody tr:hover td { background: #fafcfc; }
+.ipa-tbl .ipa-sub { display: block; color: var(--ipa-mute); font-size: 12.5px; line-height: 1.6; max-width: 230px; }
+.ipa-gwcell { display: flex; align-items: center; gap: 12px; min-width: 160px; }
+.ipa-gwcell b { display: block; font-weight: 700; }
+.ipa-acts { display: flex; gap: 2px; justify-content: flex-end; }
+.ipa-delta { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 8px; font-weight: 700; font-size: 13px; white-space: nowrap; unicode-bidi: isolate; background: var(--ipa-paper); color: var(--ipa-ink-2); }
+.ipa-delta--up { background: var(--ipa-amber-tint); color: var(--ipa-amber); }
+.ipa-delta--down { background: var(--ipa-good-tint); color: var(--ipa-good); }
+.ipa-delta--exact { background: var(--ipa-brand-tint); color: var(--ipa-brand-strong); }
+
+.ipa-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--ipa-line-soft); }
+.ipa-toolbar select { width: auto; min-width: 170px; }
+.ipa-toolbar .ipa-count { margin-inline-start: auto; color: var(--ipa-mute); font-size: 13px; }
+
+.ipa-pag { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; padding: 14px 20px 18px; }
+.ipa-pag a, .ipa-pag span { display: inline-grid; place-items: center; min-width: 36px; min-height: 36px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--ipa-line); background: #fff; color: var(--ipa-ink-2); text-decoration: none; }
+.ipa-pag a:hover { background: var(--ipa-paper); text-decoration: none; }
+.ipa-pag .is-cur { background: var(--ipa-brand); border-color: var(--ipa-brand); color: #fff; font-weight: 700; }
+.ipa-pag .is-gap { border-color: transparent; background: transparent; }
+
+/* ------------------------------------------------------------------
+   نمای کلی
+------------------------------------------------------------------- */
+.ipa-ready { margin-bottom: 16px; }
+.ipa-ready.is-done .ipa-panel-b { display: none; }
+.ipa-ready.is-done .ipa-panel-h { border-bottom: 0; }
+.ipa-prog { display: inline-flex; align-items: center; gap: 10px; color: var(--ipa-mute); font-size: 13px; }
+.ipa-prog-bar { width: 96px; height: 6px; border-radius: 999px; background: var(--ipa-line-soft); overflow: hidden; }
+.ipa-prog-bar i { display: block; height: 100%; background: var(--ipa-brand); border-radius: inherit; }
+.ipa-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.ipa-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-m); background: #fff; }
+.ipa-steps li.is-done { background: var(--ipa-paper); border-style: dashed; }
+.ipa-dot { width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; border: 1.5px solid #9fb1b8; color: var(--ipa-mute); font-weight: 700; font-size: 13px; }
+.is-done .ipa-dot { background: var(--ipa-brand); border-color: var(--ipa-brand); color: #fff; }
+.ipa-steps b { display: block; font-weight: 700; }
+.ipa-steps p { color: var(--ipa-mute); font-size: 13px; margin-bottom: 8px; }
+.ipa-steps .is-done p { display: none; }
+.ipa-steps .is-done b { color: var(--ipa-ink-2); text-decoration: line-through; text-decoration-color: #9fb1b8; }
+.ipa-steps .is-done .ipa-btn { display: none; }
+
+.ipa-figs { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; background: var(--ipa-surface); border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-l); overflow: hidden; }
+.ipa-fig { display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-inline-start: 1px solid var(--ipa-line-soft); }
+.ipa-fig:first-child { border-inline-start: 0; }
+.ipa-fig-i { width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto; display: grid; place-items: center; background: var(--ipa-brand-tint); color: var(--ipa-brand-strong); }
+.ipa-fig b { display: block; font-size: 26px; font-weight: 700; line-height: 1.4; }
+.ipa-fig b small { font-size: 13px; font-weight: 400; color: var(--ipa-mute); margin-inline-start: 6px; }
+.ipa-fig span { color: var(--ipa-ink-2); font-size: 13px; }
+
+.ipa-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.ipa-cols > .ipa-panel { margin-bottom: 0; }
+.ipa-gwlist { list-style: none; margin: 0; padding: 0; }
+.ipa-gwlist li + li { border-top: 1px solid var(--ipa-line-soft); }
+.ipa-gwlist a { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: var(--ipa-ink); }
+.ipa-gwlist a:hover { background: #fafcfc; text-decoration: none; }
+.ipa-gwlist .ipa-gwi { flex: 1 1 auto; min-width: 0; }
+.ipa-gwlist b { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ipa-gwlist small { color: var(--ipa-mute); }
+.ipa-gwlist li.is-off .ipa-av, .ipa-gwlist li.is-off b { opacity: .55; }
+
+/* ------------------------------------------------------------------
+   فرم قانون
+------------------------------------------------------------------- */
+.ipa-rf { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+.ipa-rf-side { position: sticky; top: 44px; }
+.ipa-step-h { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px 0; }
+.ipa-step-n { width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; background: var(--ipa-brand-tint); color: var(--ipa-brand-strong); font-weight: 700; }
+.ipa-step-h h2 { font-size: 15px; font-weight: 700; line-height: 1.7; }
+.ipa-step-h p { color: var(--ipa-mute); font-size: 13px; }
+.ipa-step .ipa-panel-b { padding-top: 16px; }
+.ipa-errsum { padding: 12px 16px; margin-bottom: 16px; border: 1px solid #f0c2bd; border-radius: var(--ipa-r-m); background: var(--ipa-bad-tint); color: #8f1d17; font-weight: 500; }
+.ipa-errsum > div { display: flex; align-items: center; gap: 8px; }
+.ipa-errsum ul { margin: 4px 0 0; padding: 0 18px 0 0; }
+.ipa-errsum a { color: inherit; text-decoration: underline; }
+.ipa-adv { border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-l); background: var(--ipa-surface); margin-bottom: 16px; }
+.ipa-adv summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; font-weight: 700; cursor: pointer; list-style: none; }
+.ipa-adv summary::-webkit-details-marker { display: none; }
+.ipa-adv summary::after { content: ""; width: 9px; height: 9px; border-inline-end: 2px solid var(--ipa-mute); border-bottom: 2px solid var(--ipa-mute); transform: rotate(45deg); transition: transform .15s; margin-top: -4px; }
+.ipa-adv[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.ipa-adv-b { padding: 4px 20px 6px; }
+
+/* رسید محاسبه‌ی زنده — تنها جزء پررنگ صفحه */
+.ipa-rc { background: var(--ipa-surface); border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-l); padding: 20px; position: relative; }
+.ipa-rc h2 { font-size: 15px; font-weight: 700; }
+.ipa-rc > p { color: var(--ipa-mute); font-size: 13px; margin-bottom: 14px; }
+.ipa-rc dl { margin: 0; }
+.ipa-rc-r { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; }
+.ipa-rc-r dt { color: var(--ipa-ink-2); }
+.ipa-rc-r dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ipa-rc-r--sub { border-top: 1px dashed var(--ipa-line); margin-top: 4px; padding-top: 12px; }
+.ipa-rc-r--sub dt { color: var(--ipa-ink); font-weight: 500; }
+.ipa-rc-r.is-none dt, .ipa-rc-r.is-none dd { color: #7d8d96; }
+.ipa-rc-up { color: var(--ipa-amber); }
+.ipa-rc-down { color: var(--ipa-good); }
+.ipa-rc-tot {
+	margin: 14px -20px 0; padding: 16px 20px; background: var(--ipa-brand); color: #fff;
+	display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+}
+.ipa-rc-tot span { font-weight: 500; }
+.ipa-rc-tot b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ipa-rc-inst { margin: 0 -20px; padding: 12px 20px; background: var(--ipa-brand-tint); color: var(--ipa-brand-strong); display: flex; justify-content: space-between; gap: 12px; font-weight: 500; border-radius: 0 0 var(--ipa-r-l) var(--ipa-r-l); margin-bottom: -20px; }
+.ipa-rc-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--ipa-line); color: var(--ipa-mute); font-size: 12.5px; line-height: 1.9; }
+.ipa-rc-inst + .ipa-rc-note { margin-top: 36px; }
+
+/* نوار ذخیره */
+.ipa-bar {
+	position: sticky; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+	padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); margin-top: 8px; background: rgba(255, 255, 255, .96);
+	border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-l);
+	box-shadow: 0 10px 30px -14px rgba(28, 42, 51, .45);
+}
+.ipa-bar .ipa-bar-msg { color: var(--ipa-mute); font-size: 13px; margin-inline-end: auto; }
+.ipa-bar .ipa-bar-msg.is-dirty { color: var(--ipa-amber); font-weight: 500; }
+
+/* ------------------------------------------------------------------
+   درگاه‌ها
+------------------------------------------------------------------- */
+.ipa-link { display: inline-flex; align-items: center; min-height: 32px; padding: 0 2px; border: 0; background: none; color: var(--ipa-brand-strong); font: 500 13px/1.6 var(--ipa-font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ipa-link:hover { color: var(--ipa-brand); }
+.ipa-link--danger { color: var(--ipa-bad); }
+.ipa-link--danger:hover { color: #8f1d17; }
+.ipa-logo-acts { display: flex; gap: 14px; margin-top: 2px; }
+.ipa-logo-acts .ipa-lp-chg, .ipa-logo-acts .ipa-logo-x { display: none; }
+.ipa-gwc-h.has-img .ipa-lp-chg { display: inline; }
+.ipa-gwc-h.has-img .ipa-lp-add { display: none; }
+.ipa-gwc-h.has-img .ipa-logo-x { display: inline-flex; }
+.ipa-gwgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+.ipa-gwcard { background: var(--ipa-surface); border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-l); overflow: hidden; margin: 0; }
+.ipa-gwcard.is-off { background: #fafcfc; }
+.ipa-gwcard.is-off .ipa-gwc-h { opacity: .8; }
+.ipa-gwc-h { display: flex; gap: 14px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--ipa-line-soft); }
+.ipa-logo { position: relative; width: 64px; height: 64px; flex: 0 0 auto; }
+.ipa-logo-btn { width: 64px; height: 64px; padding: 0; display: grid; place-items: center; border: 1px dashed #9fb1b8; border-radius: 14px; background: var(--ipa-paper); color: var(--ipa-mute); cursor: pointer; overflow: hidden; }
+.ipa-logo-btn:hover { border-color: var(--ipa-brand); color: var(--ipa-brand); }
+.ipa-logo-btn img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.ipa-gwc-h.has-img .ipa-logo-btn { border-style: solid; border-color: var(--ipa-line); }
+.ipa-gwc-t { min-width: 0; flex: 1 1 auto; }
+.ipa-gwc-t h3 { font-size: 15px; font-weight: 700; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ipa-gwc-t code { direction: ltr; unicode-bidi: isolate; display: inline-block; font: 400 12px/1.6 var(--ipa-mono); padding: 0 7px; border-radius: 6px; background: var(--ipa-paper); color: var(--ipa-ink-2); }
+.ipa-gwc-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.ipa-gwc-b { padding: 18px 20px 4px; }
+.ipa-gwc-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 20px; border-top: 1px solid var(--ipa-line-soft); background: var(--ipa-paper); font-size: 13px; }
+.ipa-tokens { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+.ipa-tokens > span { color: var(--ipa-mute); font-size: 12.5px; }
+.ipa-tok { min-height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--ipa-line); background: #fff; color: var(--ipa-ink-2); font: 400 12.5px/1 var(--ipa-font); cursor: pointer; }
+.ipa-tok:hover { border-color: var(--ipa-brand); color: var(--ipa-brand-strong); background: var(--ipa-brand-tint); }
+.ipa-stepper { display: inline-flex; align-items: stretch; }
+.ipa-stepper input { width: 96px !important; text-align: center; border-radius: 0 !important; direction: ltr; }
+.ipa-stepper button { width: 40px; min-height: 40px; border: 1px solid #b9c6ca; background: var(--ipa-paper); color: var(--ipa-ink-2); cursor: pointer; font: 500 18px/1 var(--ipa-font); }
+.ipa-stepper button:hover { background: var(--ipa-brand-tint); color: var(--ipa-brand-strong); }
+.ipa-stepper button:first-child { border-radius: 0 var(--ipa-r-m) var(--ipa-r-m) 0; }
+.ipa-stepper button:last-child { border-radius: var(--ipa-r-m) 0 0 var(--ipa-r-m); }
+.ipa-stepper button:first-child { border-inline-start: 1px solid #b9c6ca; }
+.ipa-stepper input { border-inline: 0 !important; }
+
+/* ------------------------------------------------------------------
+   تنظیمات
+------------------------------------------------------------------- */
+.ipa-set { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
+.ipa-toc { position: sticky; top: 44px; display: flex; flex-direction: column; gap: 2px; }
+.ipa-toc a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 10px; color: var(--ipa-ink-2); font-weight: 500; border-inline-start: 3px solid transparent; }
+.ipa-toc a:hover { background: var(--ipa-surface); color: var(--ipa-ink); text-decoration: none; }
+.ipa-toc a.is-cur { background: var(--ipa-surface); color: var(--ipa-brand-strong); border-inline-start-color: var(--ipa-brand); }
+.ipa-sec { scroll-margin-top: 48px; }
+.ipa-sec-h { justify-content: flex-start; flex-wrap: nowrap; gap: 14px; background: #fbfdfd; }
+.ipa-sec-i { width: 38px; height: 38px; border-radius: 10px; flex: 0 0 auto; display: grid; place-items: center; background: var(--ipa-brand-tint); color: var(--ipa-brand-strong); }
+.ipa-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 20px; border-bottom: 1px solid var(--ipa-line-soft); margin: 0; }
+.ipa-row:last-child { border-bottom: 0; }
+label.ipa-row { cursor: pointer; }
+.ipa-row-t { min-width: 0; flex: 1 1 auto; max-width: 560px; }
+.ipa-row-t b, .ipa-row-t > label { display: block; font-weight: 500; }
+.ipa-row-t small { display: block; color: var(--ipa-mute); font-size: 12.5px; line-height: 1.9; margin-top: 2px; font-weight: 400; }
+.ipa-row-c { flex: 0 0 auto; min-width: 0; }
+.ipa-row-c select, .ipa-row-c input[type="text"] { width: 340px; max-width: 100%; }
+.ipa-row-c .ipa-pair { display: flex; gap: 8px; }
+.ipa-row-c .ipa-pair > * { width: 150px !important; }
+.ipa-row--block { display: block; }
+.ipa-row--block .ipa-row-t { max-width: none; margin-bottom: 10px; }
+.ipa-row.is-inactive { opacity: .5; }
+.ipa-row.is-inactive .ipa-row-t small::after { content: " (با انتخاب فعلی اثری ندارد)"; color: var(--ipa-amber); font-weight: 500; }
+.ipa-color { display: flex; align-items: center; gap: 10px; }
+.ipa-color code { direction: ltr; unicode-bidi: isolate; font: 400 13px/1 var(--ipa-mono); color: var(--ipa-ink-2); }
+.ipa-look { margin: 0 20px 20px; padding: 16px; border: 1px dashed var(--ipa-line); border-radius: var(--ipa-r-m); background: var(--ipa-paper); }
+.ipa-look > small { display: block; color: var(--ipa-mute); margin-bottom: 10px; }
+.ipa-look-card { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; background: #fff; border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-m); max-width: 460px; }
+.ipa-look-card .ipa-av { background: color-mix(in srgb, var(--ipa-p, #2563eb) 14%, #fff); color: var(--ipa-p, #2563eb); }
+.ipa-look-name { flex: 1 1 140px; font-weight: 500; }
+.ipa-look-price { color: var(--ipa-p, #2563eb); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ipa-look-old { color: var(--ipa-mute); text-decoration: line-through; font-size: 12.5px; margin-inline-end: 8px; }
+.ipa-look-off { display: inline-block; padding: 0 8px; border-radius: 6px; font-size: 12.5px; font-weight: 700; color: #fff; background: var(--ipa-d, #16a34a); }
+
+/* ------------------------------------------------------------------
+   گفت‌وگوی تأیید و پانوشت
+------------------------------------------------------------------- */
+.ipa-dlg { width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: var(--ipa-r-l); box-shadow: 0 30px 70px -20px rgba(28, 42, 51, .55); color: var(--ipa-ink); font: 400 14px/1.8 var(--ipa-font); direction: rtl; text-align: right; }
+.ipa-dlg::backdrop { background: rgba(28, 42, 51, .5); }
+.ipa-dlg-b { padding: 24px 24px 8px; }
+.ipa-dlg h2 { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+.ipa-dlg p { margin: 0; color: var(--ipa-ink-2); }
+.ipa-dlg-f { display: flex; gap: 8px; justify-content: flex-start; padding: 18px 24px 22px; }
+
+.ipa-credit { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--ipa-line); text-align: center; color: var(--ipa-mute); font-size: 12.5px; }
+.ipa-credit a { color: var(--ipa-ink-2); }
+
+/* نوتیف‌های سایر افزونه‌ها داخل صفحات این پنل مخفی می‌شوند؛ پیام‌های خود پنل (ipa-alert) تأثیری نمی‌پذیرند */
+#wpbody-content .notice, #wpbody-content div.updated, #wpbody-content div.error, #wpbody-content .update-nag,
+#wpbody-content .woocommerce-message, #wpbody-content .woocommerce-error, #wpbody-content .woocommerce-info,
+#wpbody-content .fs-notice, #wpbody-content .fs-sticky, #wpbody-content .e-notice, #wpbody-content .elementor-message,
+#wpbody-content .admin-notice, #wpbody-content .wp-pointer, .wp-pointer { display: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.ipa) { scroll-behavior: smooth; }
+}
+
+/* ------------------------------------------------------------------
+   واکنش‌گرایی
+------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+	.ipa-rf { grid-template-columns: 1fr; }
+	.ipa-rf-side { position: static; }
+	.ipa-cols { grid-template-columns: 1fr; }
+	.ipa-cols > .ipa-panel { margin-bottom: 0; }
+	.ipa-gwgrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+	.ipa-set { grid-template-columns: 1fr; }
+	.ipa-toc { position: static; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; padding: 4px; background: var(--ipa-surface); border: 1px solid var(--ipa-line); border-radius: var(--ipa-r-l); scrollbar-width: none; }
+	.ipa-toc::-webkit-scrollbar { display: none; }
+	.ipa-toc a { white-space: nowrap; }
+	.ipa-toc a { border-inline-start: 0; border-radius: 10px; }
+	.ipa-toc a.is-cur { background: var(--ipa-brand-tint); }
+	.ipa-figs { grid-template-columns: repeat(2, 1fr); }
+	.ipa-fig { padding: 16px 18px; }
+	.ipa-fig:nth-child(3) { border-inline-start: 0; }
+	.ipa-fig:nth-child(n+3) { border-top: 1px solid var(--ipa-line-soft); }
+	.ipa-row { flex-direction: column; align-items: stretch; gap: 10px; }
+	.ipa-row-c select, .ipa-row-c input[type="text"] { width: 100%; }
+	.ipa-row-c .ipa-pair > * { width: 100% !important; }
+	label.ipa-row.ipa-row--sw { flex-direction: row; align-items: center; }
+}
+@media (max-width: 782px) {
+	.ipa { margin-top: 8px; font-size: 14px; }
+	.ipa input[type="text"], .ipa input[type="number"], .ipa select, .ipa textarea { font-size: 16px; min-height: 44px; }
+	.ipa-btn { min-height: 44px; }
+	.ipa-btn--sm { min-height: 40px; }
+	.ipa-ibtn { width: 44px; height: 44px; }
+	.ipa-nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+	.ipa-panel-b { padding: 16px; }
+	.ipa-step-h { padding: 16px 16px 0; }
+	.ipa-row { padding: 14px 16px; }
+	.ipa-panel-h, .ipa-toolbar { padding-inline: 16px; }
+	.ipa-toolbar select { flex: 1 1 100%; width: 100%; }
+	.ipa-toolbar .ipa-count { margin-inline-start: 0; }
+	.ipa-bar { bottom: 0; border-radius: var(--ipa-r-m) var(--ipa-r-m) 0 0; }
+	.ipa-bar .ipa-btn { flex: 1 1 auto; }
+
+	/* جدول قوانین به کارت تبدیل می‌شود */
+	.ipa-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+	.ipa-tbl, .ipa-tbl tbody, .ipa-tbl tr, .ipa-tbl td { display: block; width: 100%; }
+	.ipa-tbl tr { padding: 12px 16px; border-bottom: 1px solid var(--ipa-line-soft); }
+	.ipa-tbl tbody tr:last-child { border-bottom: 0; }
+	.ipa-tbl td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border: 0 !important; }
+	.ipa-tbl td::before { content: attr(data-label); color: var(--ipa-mute); font-size: 12.5px; flex: 0 0 auto; }
+	.ipa-tbl td.ipa-td-main { display: block; }
+	.ipa-tbl td.ipa-td-main::before { display: none; }
+	.ipa-tbl td.ipa-td-act { justify-content: flex-end; }
+	.ipa-tbl td.ipa-td-act::before { display: none; }
+	.ipa-tbl tbody tr:hover td { background: transparent; }
+}
+@media (max-width: 480px) {
+	.ipa-figs { grid-template-columns: 1fr; }
+	.ipa-fig { border-inline-start: 0 !important; border-top: 1px solid var(--ipa-line-soft); }
+	.ipa-fig:first-child { border-top: 0; }
+	.ipa-top-act { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.ipa *, .ipa *::before, .ipa *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
